@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pilgrim Form Autofill — Profile Manager</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <img src="../icons/icon48.png" alt="Logo" class="logo" />
+        <div>
+          <h2>Pilgrim Autofill</h2>
+          <p class="muted">100% Free &amp; Local</p>
+        </div>
+      </div>
+
+      <button id="newProfileBtn" class="btn btn-primary full-width">+ New Profile</button>
+
+      <div class="sidebar-section-title">Saved Profiles</div>
+      <ul id="profileList" class="profile-list"></ul>
+
+      <div class="sidebar-footer">
+        <label class="btn btn-outline full-width file-label">
+          Import JSON Backup
+          <input type="file" id="importJsonInput" accept=".json" hidden />
+        </label>
+        <button id="exportJsonBtn" class="btn btn-outline full-width">Export All JSON</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div id="emptyState" class="empty-state hidden">
+        <h2>No Profiles Yet</h2>
+        <p>Create your first pilgrim profile or import a CSV/TXT list to get started.</p>
+        <button id="emptyCreateBtn" class="btn btn-primary">Create First Profile</button>
+      </div>
+
+      <div id="editorContainer" class="editor">
+        <header class="editor-header">
+          <div>
+            <h1 id="editorTitle">Edit Profile</h1>
+            <p class="muted">Shortcuts: <kbd>Alt+A</kbd> Fill Only &nbsp;|&nbsp; <kbd>Alt+Shift+A</kbd> Fill &amp; Auto Continue</p>
+          </div>
+          <div class="header-actions">
+            <button id="duplicateProfileBtn" class="btn btn-outline">Duplicate</button>
+            <button id="deleteProfileBtn" class="btn btn-danger">Delete</button>
+            <button id="saveProfileBtn" class="btn btn-primary">Save Changes</button>
+          </div>
+        </header>
+
+        <div id="banner" class="banner hidden"></div>
+
+        <!-- Profile Meta -->
+        <section class="card">
+          <h3>Profile &amp; Service Type</h3>
+          <div class="grid-2">
+            <div class="field">
+              <label for="profileName">Profile Name</label>
+              <input type="text" id="profileName" placeholder="e.g., Family SED Group" />
+            </div>
+            <div class="field">
+              <label for="serviceType">TTD Service Type</label>
+              <select id="serviceType"></select>
+            </div>
+          </div>
+        </section>
+
+        <!-- Contact & Address -->
+        <section class="card">
+          <h3>Contact &amp; Address Details</h3>
+          <div class="grid-3">
+            <div class="field">
+              <label for="contactMobile">Mobile Number</label>
+              <input type="tel" id="contactMobile" placeholder="10-digit mobile" />
+            </div>
+            <div class="field">
+              <label for="contactEmail">Email Address</label>
+              <input type="email" id="contactEmail" placeholder="name@example.com" />
+            </div>
+            <div class="field">
+              <label for="contactPincode">Pincode</label>
+              <input type="text" id="contactPincode" placeholder="e.g., 517501" />
+            </div>
+            <div class="field span-2">
+              <label for="contactAddress">Address</label>
+              <input type="text" id="contactAddress" placeholder="Door No, Street, Locality" />
+            </div>
+            <div class="field">
+              <label for="contactCity">City / District</label>
+              <input type="text" id="contactCity" placeholder="Tirupati" />
+            </div>
+            <div class="field">
+              <label for="contactState">State</label>
+              <input type="text" id="contactState" placeholder="Andhra Pradesh" />
+            </div>
+            <div class="field">
+              <label for="contactCountry">Country</label>
+              <input type="text" id="contactCountry" placeholder="India" />
+            </div>
+          </div>
+        </section>
+
+        <!-- Pilgrims -->
+        <section class="card">
+          <div class="card-header-row">
+            <div>
+              <h3>Pilgrims (<span id="pilgrimCount">0</span>)</h3>
+              <p class="muted small">Order matters: Pilgrim #1 fills Row #1, Pilgrim #2 fills Row #2, etc.</p>
+            </div>
+            <div class="btn-group">
+              <button id="downloadSampleCsvBtn" class="btn btn-outline btn-sm">Sample CSV</button>
+              <button id="exportCsvBtn" class="btn btn-outline btn-sm">Export CSV</button>
+              <label class="btn btn-outline btn-sm file-label">
+                Import TXT/CSV
+                <input type="file" id="importCsvInput" accept=".csv,.txt" hidden />
+              </label>
+              <button id="addPilgrimBtn" class="btn btn-primary btn-sm">+ Add Pilgrim</button>
+            </div>
+          </div>
+
+          <div id="pilgrimsContainer" class="pilgrims-list"></div>
+
+          <details class="paste-import">
+            <summary>Quick Paste Import (CSV / Tab-separated / Pipe-separated)</summary>
+            <p class="muted small">Format: <code>Name, Age, Gender, ID Type, ID Number, Gothram, Nakshatram, Relation</code></p>
+            <textarea id="pasteCsvArea" rows="4" placeholder="Ravi Kumar, 42, Male, Aadhaar Card, 123456789012, Bharadwaja, Rohini, Self&#10;Lakshmi Devi, 38, Female, Aadhaar Card, 987654321098, Bharadwaja, Ashwini, Spouse"></textarea>
+            <div class="paste-actions">
+              <button id="pasteAppendBtn" class="btn btn-outline btn-sm">Append to List</button>
+              <button id="pasteReplaceBtn" class="btn btn-primary btn-sm">Replace List</button>
+            </div>
+          </details>
+        </section>
+
+        <!-- Extension Settings -->
+        <section class="card">
+          <h3>Autofill Behavior Settings</h3>
+          <div class="grid-3">
+            <div class="field">
+              <label for="autoContinueDelay">Auto-Continue Delay (ms)</label>
+              <input type="number" id="autoContinueDelay" min="100" max="5000" step="100" />
+            </div>
+            <div class="field checkbox-field">
+              <label>
+                <input type="checkbox" id="highlightFilled" />
+                Highlight filled fields briefly
+              </label>
+            </div>
+            <div class="field checkbox-field">
+              <label>
+                <input type="checkbox" id="showToast" />
+                Show on-page status toast
+              </label>
+            </div>
+          </div>
+          <p class="muted small">
+            Safety guarantee: Auto-Continue automatically stops if it detects a Payment Gateway, CAPTCHA, or OTP field so you always review and pay manually.
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="../shared/storage.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,66 @@
+{
+  "manifest_version": 3,
+  "name": "Pilgrim Form Autofill (TTD Helper)",
+  "version": "1.0.0",
+  "description": "Free, local-only Chrome extension to quickly autofill pilgrim details for TTD online booking forms (Darshan, Seva, Accommodation, Senior Citizen) and advance to review/payment.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://ttdevasthanams.ap.gov.in/*",
+    "https://*.ttdevasthanams.ap.gov.in/*",
+    "https://tirupatibalaji.ap.gov.in/*",
+    "https://*.tirupatibalaji.ap.gov.in/*"
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Pilgrim Form Autofill",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_page": "options/options.html",
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://ttdevasthanams.ap.gov.in/*",
+        "https://*.ttdevasthanams.ap.gov.in/*",
+        "https://tirupatibalaji.ap.gov.in/*",
+        "https://*.tirupatibalaji.ap.gov.in/*"
+      ],
+      "js": [
+        "content/autofill.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "autofill-only": {
+      "suggested_key": {
+        "default": "Alt+A",
+        "mac": "Alt+A"
+      },
+      "description": "Fill pilgrim form on current page (Fill Only)"
+    },
+    "autofill-continue": {
+      "suggested_key": {
+        "default": "Alt+Shift+A",
+        "mac": "Alt+Shift+A"
+      },
+      "description": "Fill pilgrim form and auto-continue to next step"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
+

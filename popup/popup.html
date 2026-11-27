@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pilgrim Form Autofill</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <img src="../icons/icon48.png" alt="Logo" class="logo" />
+        <div>
+          <h1>Pilgrim Autofill</h1>
+          <span class="subtitle">Free &amp; 100% Local TTD Helper</span>
+        </div>
+      </div>
+      <button id="openOptionsBtn" class="icon-btn" title="Manage Profiles & Import">⚙️</button>
+    </header>
+
+    <section class="card">
+      <div class="row-between">
+        <label for="profileSelect" class="label">Active Profile</label>
+        <span id="serviceBadge" class="badge">SED ₹300</span>
+      </div>
+      <select id="profileSelect" class="select"></select>
+
+      <div id="pilgrimPreview" class="preview-list"></div>
+    </section>
+
+    <section class="actions">
+      <button id="fillOnlyBtn" class="btn btn-secondary">
+        <span>Fill Only</span>
+        <kbd>Alt+A</kbd>
+      </button>
+      <button id="fillContinueBtn" class="btn btn-primary">
+        <span>Fill &amp; Auto Continue</span>
+        <kbd>Alt+Shift+A</kbd>
+      </button>
+    </section>
+
+    <div id="statusBox" class="status hidden"></div>
+
+    <footer class="footer">
+      <button id="manageProfilesLink" class="link-btn">+ Manage Profiles / Import TXT &amp; CSV</button>
+      <p class="disclaimer">
+        Stored locally in your browser. Never bypasses CAPTCHA/OTP or auto-pays. Always review before payment.
+      </p>
+    </footer>
+  </div>
+
+  <script src="../shared/storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
+

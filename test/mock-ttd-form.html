@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mock TTD Pilgrim Booking Form (Local Test)</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f8fafc; padding: 24px; max-width: 820px; margin: 0 auto; }
+    .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 20px; margin-bottom: 16px; }
+    .pilgrim-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; padding: 12px; background: #f1f5f9; border-radius: 8px; margin-bottom: 10px; }
+    label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; }
+    input, select { width: 100%; padding: 7px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; }
+    .btn { background: #2563eb; color: #fff; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <h1>Mock TTD Special Entry Darshan Form</h1>
+  <p>Use this local page to test <strong>Fill Only (Alt+A)</strong> and <strong>Fill &amp; Auto Continue (Alt+Shift+A)</strong>.</p>
+
+  <div id="step1" class="card">
+    <h2>Step 1: Pilgrim &amp; Contact Details</h2>
+    <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 16px;">
+      <div><label for="mobile">Mobile Number</label><input id="mobile" name="mobile" type="tel" /></div>
+      <div><label for="email">Email Address</label><input id="email" name="email" type="email" /></div>
+      <div><label for="pincode">Pincode</label><input id="pincode" name="pincode" type="text" /></div>
+      <div style="grid-column: span 2;"><label for="address">Address</label><input id="address" name="address" type="text" /></div>
+      <div><label for="city">City</label><input id="city" name="city" type="text" /></div>
+      <div><label for="state">State</label><input id="state" name="state" type="text" /></div>
+      <div><label for="country">Country</label><input id="country" name="country" type="text" /></div>
+    </div>
+
+    <h3>Pilgrims</h3>
+    <div class="pilgrim-row">
+      <div><label>Pilgrim Name</label><input name="pilgrimName1" type="text" /></div>
+      <div><label>Age</label><input name="age1" type="number" /></div>
+      <div>
+        <label>Gender</label>
+        <select name="gender1">
+          <option value="">Select</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div>
+        <label>Photo ID Type</label>
+        <select name="idType1">
+          <option value="">Select</option>
+          <option value="Aadhaar">Aadhaar Card</option>
+          <option value="PAN">PAN Card</option>
+          <option value="Voter">Voter ID</option>
+          <option value="Passport">Passport</option>
+          <option value="DL">Driving License</option>
+        </select>
+      </div>
+      <div><label>ID Number</label><input name="idNumber1" type="text" /></div>
+    </div>
+
+    <div class="pilgrim-row">
+      <div><label>Pilgrim Name</label><input name="pilgrimName2" type="text" /></div>
+      <div><label>Age</label><input name="age2" type="number" /></div>
+      <div>
+        <label>Gender</label>
+        <select name="gender2">
+          <option value="">Select</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div>
+        <label>Photo ID Type</label>
+        <select name="idType2">
+          <option value="">Select</option>
+          <option value="Aadhaar">Aadhaar Card</option>
+          <option value="PAN">PAN Card</option>
+          <option value="Voter">Voter ID</option>
+          <option value="Passport">Passport</option>
+          <option value="DL">Driving License</option>
+        </select>
+      </div>
+      <div><label>ID Number</label><input name="idNumber2" type="text" /></div>
+    </div>
+
+    <button id="continueBtn" class="btn" type="button">Continue</button>
+  </div>
+
+  <div id="step2" class="card hidden">
+    <h2>Step 2: Select Payment Mode</h2>
+    <p>Payment Gateway reached! Auto-Continue stops here so you can review and pay manually.</p>
+    <div><label for="upi">UPI ID</label><input id="upi" name="upi" placeholder="user@upi" /></div>
+    <br />
+    <button class="btn" type="button" onclick="alert('Mock payment submitted!')">Pay Now</button>
+  </div>
+
+  <script>
+    document.getElementById('continueBtn').addEventListener('click', () => {
+      document.getElementById('step1').classList.add('hidden');
+      document.getElementById('step2').classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>
+
