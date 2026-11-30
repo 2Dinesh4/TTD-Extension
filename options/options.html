@@ -134,6 +134,27 @@
           </details>
         </section>
 
+        <!-- Booking Reminders -->
+        <section class="card">
+          <h3>Ticket-Opening Time Reminder (30, 15 &amp; 5 min prior)</h3>
+          <div class="grid-3">
+            <div class="field">
+              <label for="reminderLabel">Booking Quota Label</label>
+              <input type="text" id="reminderLabel" placeholder="e.g., SED ₹300 Quota" />
+            </div>
+            <div class="field">
+              <label for="reminderDateTime">Opening Date &amp; Time</label>
+              <input type="datetime-local" id="reminderDateTime" />
+            </div>
+            <div class="field checkbox-field">
+              <label>
+                <input type="checkbox" id="reminderEnabled" />
+                Enable desktop alerts (30m, 15m, 5m)
+              </label>
+            </div>
+          </div>
+        </section>
+
         <!-- Extension Settings -->
         <section class="card">
           <h3>Autofill Behavior Settings</h3>

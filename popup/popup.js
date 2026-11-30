@@ -7,8 +7,21 @@ document.addEventListener('DOMContentLoaded', async () => {
   const openOptionsBtn = document.getElementById('openOptionsBtn');
   const manageProfilesLink = document.getElementById('manageProfilesLink');
   const statusBox = document.getElementById('statusBox');
+  const autoWatchToggle = document.getElementById('autoWatchToggle');
 
   let state = await PilgrimStorage.getAll();
+  autoWatchToggle.checked = Boolean(state.settings?.autoWatch);
+
+  autoWatchToggle.addEventListener('change', async () => {
+    state.settings.autoWatch = autoWatchToggle.checked;
+    await PilgrimStorage.saveSettings(state.settings);
+    setStatus(
+      autoWatchToggle.checked
+        ? 'Auto-Fill Popups & New Steps enabled.'
+        : 'Auto-Fill Popups & New Steps disabled.',
+      'success'
+    );
+  });
 
   function setStatus(text, type = 'success') {
     statusBox.textContent = text;
@@ -47,12 +60,42 @@ document.addEventListener('DOMContentLoaded', async () => {
     active.pilgrims.forEach((p, idx) => {
       const item = document.createElement('div');
       item.className = 'preview-item';
-      const left = document.createElement('span');
-      left.textContent = `${idx + 1}. ${p.name || '(Unnamed)'} (${p.age || '?'}, ${p.gender?.[0] || '?'})`;
-      const right = document.createElement('span');
-      right.textContent = p.idNumber ? `••••${p.idNumber.slice(-4)}` : 'No ID';
-      item.appendChild(left);
-      item.appendChild(right);
+
+      const meta = document.createElement('div');
+      meta.className = 'preview-meta';
+      const nameEl = document.createElement('span');
+      nameEl.className = 'preview-name';
+      nameEl.textContent = `${idx + 1}. ${p.name || '(Unnamed)'}`;
+      const subEl = document.createElement('span');
+      subEl.className = 'preview-sub';
+      subEl.textContent = `${p.age || '?'} yrs · ${p.gender || '?'} · ${p.idType || 'ID'} ${p.idNumber ? '••••' + p.idNumber.slice(-4) : ''}`;
+      meta.appendChild(nameEl);
+      meta.appendChild(subEl);
+
+      const copyGroup = document.createElement('div');
+      copyGroup.className = 'copy-group';
+
+      const makeCopyBtn = (label, val) => {
+        const btn = document.createElement('button');
+        btn.className = 'copy-btn';
+        btn.textContent = label;
+        btn.title = `Copy ${label}`;
+        btn.addEventListener('click', async () => {
+          if (!val) return;
+          await navigator.clipboard.writeText(val);
+          btn.textContent = '✓';
+          setTimeout(() => {
+            btn.textContent = label;
+          }, 900);
+        });
+        return btn;
+      };
+
+      copyGroup.appendChild(makeCopyBtn('Name', p.name));
+      copyGroup.appendChild(makeCopyBtn('ID', p.idNumber));
+
+      item.appendChild(meta);
+      item.appendChild(copyGroup);
       pilgrimPreview.appendChild(item);
     });
   }

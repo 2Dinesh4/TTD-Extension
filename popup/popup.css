@@ -22,6 +22,10 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  background: linear-gradient(135deg, #312e81 0%, #5b21b6 65%, #b45309 100%);
+  color: #ffffff;
+  padding: 10px 12px;
+  border-radius: 10px;
 }
 
 .brand {
@@ -31,25 +35,27 @@ body {
 }
 
 .logo {
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
 }
 
 .header h1 {
   font-size: 15px;
   font-weight: 700;
-  color: #0f172a;
+  color: #ffffff;
 }
 
 .subtitle {
   font-size: 11px;
-  color: #64748b;
+  color: #fde68a;
 }
 
 .icon-btn {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
   border-radius: 8px;
   width: 32px;
   height: 32px;
@@ -60,7 +66,7 @@ body {
 }
 
 .icon-btn:hover {
-  background: #f1f5f9;
+  background: rgba(255, 255, 255, 0.28);
 }
 
 .card {
@@ -118,10 +124,52 @@ body {
   font-size: 12px;
   color: #334155;
   background: #f1f5f9;
-  padding: 5px 8px;
+  padding: 6px 8px;
   border-radius: 6px;
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.preview-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.preview-name {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.preview-sub {
+  font-size: 10px;
+  color: #64748b;
+}
+
+.copy-group {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.copy-btn {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #334155;
+  cursor: pointer;
+}
+
+.copy-btn:hover {
+  background: #e2e8f0;
 }
 
 .preview-empty {
@@ -135,6 +183,25 @@ body {
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+
+.watch-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #312e81;
+  background: #eef2ff;
+  border: 1px solid #c7d2fe;
+  padding: 7px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.watch-toggle input {
+  accent-color: #4f46e5;
+  cursor: pointer;
 }
 
 .btn {

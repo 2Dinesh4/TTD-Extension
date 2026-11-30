@@ -22,6 +22,20 @@ document.addEventListener('DOMContentLoaded', async () => {
   const autoContinueDelay = document.getElementById('autoContinueDelay');
   const highlightFilled = document.getElementById('highlightFilled');
   const showToast = document.getElementById('showToast');
+  const reminderLabel = document.getElementById('reminderLabel');
+  const reminderDateTime = document.getElementById('reminderDateTime');
+  const reminderEnabled = document.getElementById('reminderEnabled');
+
+  function calcAgeFromDob(dobStr) {
+    if (!dobStr) return '';
+    const dob = new Date(dobStr);
+    if (Number.isNaN(dob.getTime())) return '';
+    const today = new Date();
+    let age = today.getFullYear() - dob.getFullYear();
+    const m = today.getMonth() - dob.getMonth();
+    if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--;
+    return age >= 0 ? String(age) : '';
+  }
 
   // Populate service types
   PilgrimStorage.SERVICE_TYPES.forEach((svc) => {
@@ -144,7 +158,29 @@ document.addEventListener('DOMContentLoaded', async () => {
       };
 
       addInput('Full Name (as per ID)', 'name', 'text', 'Full Name');
+      // Date of Birth (optional — auto-calculates Age)
+      const dobField = document.createElement('div');
+      dobField.className = 'field';
+      const dobLbl = document.createElement('label');
+      dobLbl.textContent = 'Date of Birth (Auto Age)';
+      const dobInput = document.createElement('input');
+      dobInput.type = 'date';
+      dobInput.value = p.dob || '';
+      dobField.appendChild(dobLbl);
+      dobField.appendChild(dobInput);
+      grid.appendChild(dobField);
+
       addInput('Age', 'age', 'number', 'Age');
+      const ageInputRef = grid.lastElementChild.querySelector('input');
+      dobInput.addEventListener('change', (e) => {
+        p.dob = e.target.value;
+        const computed = calcAgeFromDob(p.dob);
+        if (computed) {
+          p.age = computed;
+          if (ageInputRef) ageInputRef.value = computed;
+        }
+      });
+
       addSelect('Gender', 'gender', ['Male', 'Female', 'Other']);
       addSelect('Photo ID Type', 'idType', PilgrimStorage.ID_TYPES);
       addInput('ID Number', 'idNumber', 'text', 'Aadhaar / ID No.');
@@ -183,6 +219,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     autoContinueDelay.value = state.settings.autoContinueDelayMs ?? 600;
     highlightFilled.checked = state.settings.highlightFilled !== false;
     showToast.checked = state.settings.showToast !== false;
+
+    chrome.storage.local.get([PilgrimStorage.STORAGE_KEYS.REMINDER], (res) => {
+      const rem = res[PilgrimStorage.STORAGE_KEYS.REMINDER] || {};
+      reminderLabel.value = rem.label || '';
+      reminderDateTime.value = rem.targetIso || '';
+      reminderEnabled.checked = Boolean(rem.enabled);
+    });
 
     renderPilgrims(profile);
   }
@@ -234,8 +277,19 @@ document.addEventListener('DOMContentLoaded', async () => {
     syncFormToProfile();
     await PilgrimStorage.saveProfiles(state.profiles, selectedId);
     await PilgrimStorage.saveSettings(state.settings);
+
+    const reminder = {
+      label: reminderLabel.value.trim() || 'TTD Booking Slot',
+      targetIso: reminderDateTime.value,
+      enabled: reminderEnabled.checked
+    };
+    await new Promise((resolve) =>
+      chrome.storage.local.set({ [PilgrimStorage.STORAGE_KEYS.REMINDER]: reminder }, resolve)
+    );
+    chrome.runtime.sendMessage({ type: 'UPDATE_REMINDERS', reminder });
+
     renderSidebar();
-    showBanner('Profile and settings saved locally.');
+    showBanner('Profile, settings, and reminders saved locally.');
   });
 
   document.getElementById('duplicateProfileBtn').addEventListener('click', async () => {

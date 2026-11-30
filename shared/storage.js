@@ -7,14 +7,16 @@ const PilgrimStorage = (() => {
   const STORAGE_KEYS = {
     PROFILES: 'pilgrim_profiles',
     ACTIVE_PROFILE_ID: 'active_profile_id',
-    SETTINGS: 'pilgrim_settings'
+    SETTINGS: 'pilgrim_settings',
+    REMINDER: 'pilgrim_reminder'
   };
 
   const DEFAULT_SETTINGS = {
     defaultMode: 'fill_only', // 'fill_only' | 'fill_continue'
     autoContinueDelayMs: 600,
     highlightFilled: true,
-    showToast: true
+    showToast: true,
+    autoWatch: false
   };
 
   const SERVICE_TYPES = [
@@ -35,6 +37,7 @@ const PilgrimStorage = (() => {
   function createEmptyPilgrim() {
     return {
       name: '',
+      dob: '',
       age: '',
       gender: 'Male',
       idType: 'Aadhaar Card',
